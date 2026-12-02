@@ -25,9 +25,11 @@ COPY --from=builder /app/src/lib/firebase-admin.ts ./src/lib/firebase-admin.ts
 COPY --from=builder /app/firebase-applet-config.json ./firebase-applet-config.json
 COPY --from=builder /app/tsconfig.json ./tsconfig.json
 
-EXPOSE 3000
+RUN mkdir -p /app/workspace/pgdata && chmod -R 777 /app/workspace
+
+EXPOSE 3000 7860
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+  CMD node -e "const p = process.env.PORT || 3000; fetch('http://127.0.0.1:' + p + '/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
 
 CMD ["node", "server.ts"]
