@@ -11,6 +11,7 @@ import * as schema from './schema.ts';
 
 declare global {
   var _postgresPool: Pool | undefined;
+  var _remoteSchemaBootstrapped: boolean | undefined;
   var _pgliteClient: PGlite | undefined;
   var _pgliteBootstrapped: boolean | undefined;
 }
@@ -54,6 +55,14 @@ export const createPool = (): Pool => {
     global._postgresPool.on('error', (err) => {
       console.error('Unexpected error on idle SQL pool client:', err);
     });
+
+    if (databaseUrl && !global._remoteSchemaBootstrapped) {
+      global._remoteSchemaBootstrapped = true;
+      void global._postgresPool.query(LOCAL_POSTGRES_BOOTSTRAP_SQL).catch((err) => {
+        global._remoteSchemaBootstrapped = false;
+        console.error('[DB] Failed to bootstrap PostgreSQL schema via DATABASE_URL:', err);
+      });
+    }
   }
   return global._postgresPool;
 };

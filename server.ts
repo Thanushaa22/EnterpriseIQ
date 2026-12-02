@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 const BLOCKED_PATH_PATTERNS = [
   /^\/\.(env|git|dockerignore|gitignore)/i,
   /^\/(server|workspace|drizzle)(\/|$)/i,
-  /^\/(package\.json|bun\.lock|tsconfig\.json|vite\.config\.ts|Dockerfile|docker-compose\.yml|metadata\.json)$/i,
+  /^\/(package\.json|bun\.lock|tsconfig\.json|vite\.config\.ts|Dockerfile|docker-compose\.yml|render\.yaml|metadata\.json)$/i,
 ];
 
 async function startServer(): Promise<void> {
