@@ -28,7 +28,7 @@ cp .env.example .env
 npm run dev
 ```
 
-The server listens on `http://localhost:3000`.
+The server listens on `http://localhost:3000`
 
 ### 2. Docker Compose (PostgreSQL + pgvector + Redis)
 
