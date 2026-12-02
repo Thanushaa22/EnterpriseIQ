@@ -1,0 +1,6 @@
+{
+  "name": "EnterpriseIQ",
+  "description": "AI-powered enterprise knowledge management and advanced Retrieval-Augmented Generation (RAG) platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
