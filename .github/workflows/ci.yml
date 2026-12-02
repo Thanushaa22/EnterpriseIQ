@@ -17,10 +17,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Type-check & lint
         run: npm run lint
@@ -31,6 +35,6 @@ jobs:
       - name: Run unit & contract tests
         env:
           NODE_ENV: test
-          JWT_SECRET: ci-test-jwt-secret-placeholder-value-32chars
-          JWT_REFRESH_SECRET: ci-test-refresh-secret-placeholder-32chars
+          JWT_ACCESS_SECRET: ci-test-jwt-secret-placeholder-value-32chars
+          JWT_REFRESH_SECRET: ci-test-refresh-secret-placeholder-value-32chars
         run: npx vitest run server/__tests__/health.test.ts
